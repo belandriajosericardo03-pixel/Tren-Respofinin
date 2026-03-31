@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>CivicHearth | Portal Comunitario</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#0331a1",
+              "primary-container": "#2b4bb9",
+              "on-primary": "#ffffff",
+              "secondary": "#3c6925",
+              "secondary-container": "#b7ec98",
+              "on-secondary-container": "#3f6c27",
+              "tertiary": "#613100",
+              "background": "#fcf9f5",
+              "surface": "#fcf9f5",
+              "on-surface": "#1c1c1a",
+              "on-surface-variant": "#444653",
+              "surface-container-low": "#f6f3ef",
+              "surface-container-highest": "#e5e2de",
+              "outline-variant": "#c4c5d5"
+            },
+            fontFamily: { "headline": ["Public Sans"], "body": ["Inter"] }
+          }
+        }
+      }
+    </script>
+
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .page-section { display: none; }
+        .page-section.active { display: block; animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .nav-link.active { color: #0331a1; font-weight: 800; border-bottom: 2px solid #0331a1; }
+        .glass-header { background: rgba(252, 249, 245, 0.8); backdrop-filter: blur(12px); }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+
+    <header id="main-header" class="fixed top-0 w-full z-50 glass-header border-b border-outline-variant/10">
+        <div class="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto">
+            <div class="flex items-center gap-4 cursor-pointer" onclick="showSection('home')">
+                <h1 class="text-2xl font-black text-primary tracking-tighter font-headline">CivicHearth</h1>
+            </div>
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="javascript:void(0)" onclick="showSection('home')" class="nav-link active text-xs font-bold uppercase tracking-widest py-1 transition-all">Inicio</a>
+                <a href="javascript:void(0)" onclick="showSection('demo')" class="nav-link text-xs font-bold uppercase tracking-widest py-1 transition-all">Demografía</a>
+                <a href="javascript:void(0)" onclick="showSection('events')" class="nav-link text-xs font-bold uppercase tracking-widest py-1 transition-all">Eventos</a>
+                <a href="javascript:void(0)" onclick="showSection('repository')" class="nav-link text-xs font-bold uppercase tracking-widest py-1 transition-all">Repositorio</a>
+                <a href="javascript:void(0)" onclick="showSection('register')" class="nav-link text-xs font-bold uppercase tracking-widest py-1 transition-all">Registro</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined text-primary cursor-pointer">notifications</span>
+                <button class="md:hidden text-primary" onclick="toggleMobileMenu()">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20 pb-24">
+        
+        <section id="home" class="page-section active max-w-7xl mx-auto px-6 py-12">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="flex-1">
+                    <span class="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-6 inline-block">Agenda 2024</span>
+                    <h2 class="text-6xl md:text-7xl font-black font-headline tracking-tighter leading-none mb-6">
+                        Construyendo <br><span class="text-primary italic">nuestro</span> futuro.
+                    </h2>
+                    <p class="text-lg text-on-surface-variant leading-relaxed mb-8 max-w-lg">
+                        Un espacio diseñado para centralizar la gestión vecinal, la transparencia y la participación ciudadana activa.
+                    </p>
+                    <div class="flex gap-4">
+                        <button onclick="showSection('register')" class="bg-primary text-white px-8 py-4 rounded-2xl font-bold shadow-xl hover:opacity-90 transition-all">Unirme ahora</button>
+                        <button onclick="showSection('events')" class="bg-white border border-outline-variant/30 px-8 py-4 rounded-2xl font-bold hover:bg-surface-container-low transition-all">Ver eventos</button>
+                    </div>
+                </div>
+                <div class="flex-1 w-full">
+                    <div class="rounded-[3rem] overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&q=80&w=1000" class="w-full h-[500px] object-cover" alt="Comunidad">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="demo" class="page-section max-w-7xl mx-auto px-6 py-12">
+            <h2 class="text-4xl font-black font-headline mb-12">Pulso Comunitario</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-surface-container-low p-8 rounded-[2rem] border border-outline-variant/10">
+                    <span class="text-primary font-black text-5xl">2.4k</span>
+                    <p class="text-sm font-bold uppercase tracking-widest opacity-50 mt-2">Vecinos Activos</p>
+                </div>
+                <div class="bg-surface-container-low p-8 rounded-[2rem] border border-outline-variant/10">
+                    <span class="text-secondary font-black text-5xl">85%</span>
+                    <p class="text-sm font-bold uppercase tracking-widest opacity-50 mt-2">Obras Completadas</p>
+                </div>
+                <div class="bg-surface-container-low p-8 rounded-[2rem] border border-outline-variant/10">
+                    <span class="text-tertiary font-black text-5xl">12</span>
+                    <p class="text-sm font-bold uppercase tracking-widest opacity-50 mt-2">Proyectos en Curso</p>
+                </div>
+            </div>
+            <div class="bg-white p-8 rounded-[2.5rem] border border-outline-variant/10 shadow-sm">
+                <h3 class="text-xl font-bold mb-8">Seguimiento de Obras</h3>
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm font-bold"><span>Iluminación LED - Sector Sur</span><span>85%</span></div>
+                        <div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+                            <div class="bg-primary h-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm font-bold"><span>Fibra Óptica Comunitaria</span><span>40%</span></div>
+                        <div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+                            <div class="bg-primary h-full" style="width: 40%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="events" class="page-section max-w-7xl mx-auto px-6 py-12">
+            <h2 class="text-4xl font-black font-headline mb-12">Próximos Encuentros</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-surface-container-low rounded-[2.5rem] overflow-hidden flex flex-col md:flex-row border border-outline-variant/10 group hover:shadow-lg transition-all">
+                    <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&q=80&w=400" class="md:w-48 h-64 md:h-auto object-cover" alt="Evento">
+                    <div class="p-8">
+                        <span class="text-primary font-black text-2xl">28 OCT</span>
+                        <h4 class="text-xl font-bold mt-1 mb-3">Picnic de Otoño</h4>
+                        <p class="text-sm text-on-surface-variant mb-6">Fortaleciendo lazos vecinales en el Parque Central.</p>
+                        <button class="text-primary font-bold text-sm flex items-center gap-2">Inscribirme <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+                    </div>
+                </div>
+                <div class="bg-surface-container-low rounded-[2.5rem] overflow-hidden flex flex-col md:flex-row border border-outline-variant/10 group hover:shadow-lg transition-all">
+                    <img src="https://images.unsplash.com/photo-1590650153855-d9e808231d41?auto=format&fit=crop&q=80&w=400" class="md:w-48 h-64 md:h-auto object-cover" alt="Evento">
+                    <div class="p-8">
+                        <span class="text-primary font-black text-2xl">15 NOV</span>
+                        <h4 class="text-xl font-bold mt-1 mb-3">Huerta Urbana 101</h4>
+                        <p class="text-sm text-on-surface-variant mb-6">Aprende a cultivar en espacios reducidos.</p>
+                        <button class="text-primary font-bold text-sm flex items-center gap-2">Inscribirme <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="repository" class="page-section max-w-7xl mx-auto px-6 py-12">
+            <h2 class="text-4xl font-black font-headline mb-8">Repositorio de Documentos</h2>
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-outline-variant/10 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-red-600 text-3xl">picture_as_pdf</span>
+                            <div>
+                                <h4 class="font-bold">Estatutos_Comunitarios_2024.pdf</h4>
+                                <p class="text-[10px] font-bold text-on-surface-variant opacity-50">OCT 2024 • 2.4MB</p>
+                            </div>
+                        </div>
+                        <button class="p-2 hover:bg-surface-container-low rounded-full"><span class="material-symbols-outlined">download</span></button>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-outline-variant/10 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-blue-600 text-3xl">description</span>
+                            <div>
+                                <h4 class="font-bold">Plan_Urbano_Sostenible.docx</h4>
+                                <p class="text-[10px] font-bold text-on-surface-variant opacity-50">SEP 2024 • 1.1MB</p>
+                            </div>
+                        </div>
+                        <button class="p-2 hover:bg-surface-container-low rounded-full"><span class="material-symbols-outlined">download</span></button>
+                    </div>
+                </div>
+                <div class="bg-primary text-white p-8 rounded-[2.5rem] shadow-xl h-fit">
+                    <h4 class="text-lg font-bold mb-4">Uso de Almacenamiento</h4>
+                    <div class="text-5xl font-black mb-4">42%</div>
+                    <div class="w-full bg-white/20 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-secondary-container h-full" style="width: 42%"></div>
+                    </div>
+                    <p class="text-xs mt-4 opacity-70">Límite: 10GB compartido</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="register" class="page-section bg-white fixed inset-0 z-[60] overflow-y-auto">
+            <div class="flex flex-col md:flex-row min-h-screen">
+                <div class="hidden md:flex md:w-5/12 bg-primary p-12 lg:p-20 items-end relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary to-primary-container opacity-90 z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&q=80&w=1000" class="absolute inset-0 object-cover w-full h-full" alt="Bg">
+                    <div class="relative z-20">
+                        <h2 class="text-6xl font-black text-white font-headline leading-none mb-6">Sé parte del <br><span class="italic text-secondary-container">cambio.</span></h2>
+                        <p class="text-white/70 text-lg">Tu registro nos ayuda a gestionar mejor los recursos del barrio.</p>
+                    </div>
+                </div>
+                <div class="flex-1 p-8 md:p-20 flex flex-col justify-center">
+                    <div class="max-w-md mx-auto w-full">
+                        <button onclick="showSection('home')" class="mb-12 flex items-center gap-2 text-primary font-bold">
+                            <span class="material-symbols-outlined">arrow_back</span> Volver al inicio
+                        </button>
+                        <h3 class="text-3xl font-black font-headline mb-8">Crear cuenta</h3>
+                        <form id="regForm" class="space-y-6">
+                            <input type="text" name="nombre" placeholder="Nombre completo" required class="w-full bg-surface-container-low border-none rounded-2xl p-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <input type="number" name="edad" placeholder="Edad" required class="w-full bg-surface-container-low border-none rounded-2xl p-4">
+                                <select name="genero" class="w-full bg-surface-container-low border-none rounded-2xl p-4 appearance-none">
+                                    <option value="Masculino">Masculino</option>
+                                    <option value="Femenino">Femenino</option>
+                                    <option value="Otro">Otro</option>
+                                </select>
+                            </div>
+                            <select name="vivienda" class="w-full bg-surface-container-low border-none rounded-2xl p-4 appearance-none">
+                                <option value="Propia">Vivienda Propia</option>
+                                <option value="Alquiler">Alquiler</option>
+                            </select>
+                            <button type="submit" class="w-full bg-primary text-white py-5 rounded-2xl font-bold shadow-xl active:scale-95 transition-all">Finalizar Registro</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 glass-header border-t border-outline-variant/15 z-50">
+        <a onclick="showSection('home')" class="flex flex-col items-center gap-1 opacity-50 hover:opacity-100">
+            <span class="material-symbols-outlined">home</span>
+            <span class="text-[10px] font-bold">INICIO</span>
+        </a>
+        <a onclick="showSection('events')" class="flex flex-col items-center gap-1 opacity-50 hover:opacity-100">
+            <span class="material-symbols-outlined">calendar_month</span>
+            <span class="text-[10px] font-bold">EVENTOS</span>
+        </a>
+        <a onclick="showSection('repository')" class="flex flex-col items-center gap-1 opacity-50 hover:opacity-100">
+            <span class="material-symbols-outlined">folder</span>
+            <span class="text-[10px] font-bold">REPO</span>
+        </a>
+        <a onclick="showSection('register')" class="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full flex flex-col items-center gap-0">
+            <span class="material-symbols-outlined">how_to_reg</span>
+            <span class="text-[8px] font-black">REGISTRO</span>
+        </a>
+    </nav>
+
+    <script>
+        // Lógica de Navegación SPA
+        function showSection(id) {
+            // Ocultar todas
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            // Mostrar seleccionada
+            document.getElementById(id).classList.add('active');
+            
+            // Actualizar Links
+            document.querySelectorAll('.nav-link').forEach(l => {
+                l.classList.remove('active');
+                if(l.getAttribute('onclick').includes(id)) l.classList.add('active');
+            });
+
+            // Manejar header
+            const header = document.getElementById('main-header');
+            if(id === 'register') {
+                header.style.display = 'none';
+            } else {
+                header.style.display = 'block';
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Simulación de Registro
+        document.getElementById('regForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerText = "Registrando...";
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert("¡Registro completado con éxito!");
+                showSection('home');
+                btn.innerText = "Finalizar Registro";
+                btn.disabled = false;
+                e.target.reset();
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
